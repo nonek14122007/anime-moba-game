@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime MOBA Game - Cờ Liên Quân</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0e27;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 1400px;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #FFD700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      font-size: 32px;
+    }
+
+    #gameContainer {
+      position: relative;
+      display: inline-block;
+      margin: 0 auto;
+    }
+
+    canvas {
+      border: 3px solid #FFD700;
+      background: #0a0e27;
+      cursor: crosshair;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+      display: block;
+    }
+
+    .controls {
+      margin-top: 20px;
+      padding: 20px;
+      background: #1a1f3a;
+      border-radius: 8px;
+      border: 2px solid #FFD700;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .control-section h3 {
+      color: #FFD700;
+      margin-bottom: 10px;
+    }
+
+    .control-section p {
+      margin: 8px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .key {
+      background: #FFD700;
+      color: #000;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      display: inline-block;
+      margin: 0 5px;
+    }
+
+    .stats {
+      margin-top: 15px;
+      padding: 15px;
+      background: #0f1419;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+    }
+
+    .stat-item {
+      flex: 1;
+    }
+
+    .stat-item strong {
+      color: #FFD700;
+    }
+
+    @media (max-width: 768px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      canvas {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚔️ Anime MOBA Game ⚔️</h1>
+    <div id="gameContainer">
+      <canvas id="gameCanvas" width="1200" height="600"></canvas>
+    </div>
+    
+    <div class="controls">
+      <div class="control-section">
+        <h3>🎮 Hướng dẫn chơi</h3>
+        <p>🖱️ <strong>Click chuột</strong> để di chuyển nhân vật xanh</p>
+        <p><span class="key">Q</span> Sử dụng kỹ năng hiện tại</p>
+        <p><span class="key">E</span> Chuyển kỹ năng khác</p>
+        <p><span class="key">Space</span> Tấn công gần nhất</p>
+      </div>
+
+      <div class="control-section">
+        <h3>👾 Nhân vật Anime</h3>
+        <p>🔵 <strong>Naruto</strong> - Shadow Clone (25 DMG)</p>
+        <p>🔵 <strong>Sasuke</strong> - Chidori (40 DMG)</p>
+        <p>🔵 <strong>Sakura</strong> - Healing Touch (Hồi 20 HP)</p>
+        <p>🔴 Đội đỏ sẽ tự động chiến đấu!</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <strong style="color: #4169E1;">Team Blue:</strong> <span id="team1Stats">3/3</span>
+      </div>
+      <div class="stat-item">
+        <strong style="color: #DC143C;">Team Red:</strong> <span id="team2Stats">3/3</span>
+      </div>
+      <div class="stat-item">
+        <strong style="color: #FFD700;">Thời gian:</strong> <span id="timeStats">0s</span>
+      </div>
+      <div class="stat-item">
+        <strong style="color: #00FF00;">Minions:</strong> <span id="minionStats">0</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
