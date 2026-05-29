@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Joke Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      color: #667eea;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      animation: bounce 0.6s ease-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .header p {
+      color: #666;
+      font-size: 1.1em;
+    }
+
+    .joke-container {
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+      border-left: 4px solid #667eea;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 30px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .joke-text {
+      color: #333;
+      font-size: 1.2em;
+      line-height: 1.6;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .joke-type {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    .loading {
+      text-align: center;
+      color: #667eea;
+      font-size: 1.1em;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    .btn-copy {
+      background: #f0f0f0;
+      color: #764ba2;
+      border: 2px solid #764ba2;
+    }
+
+    .btn-copy:hover {
+      background: #764ba2;
+      color: white;
+    }
+
+    .category-select {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .category-select label {
+      color: #667eea;
+      font-weight: 600;
+      margin-right: 10px;
+    }
+
+    .category-select select {
+      padding: 8px 15px;
+      border: 2px solid #667eea;
+      border-radius: 20px;
+      font-size: 1em;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .category-select select:hover {
+      border-color: #764ba2;
+      box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+    }
+
+    .category-select select:focus {
+      outline: none;
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .stats {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid #f0f0f0;
+      color: #999;
+      font-size: 0.9em;
+    }
+
+    .error {
+      background: #fee;
+      color: #c33;
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 4px solid #c33;
+      margin-bottom: 20px;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .success {
+      background: #efe;
+      color: #3c3;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      animation: slideInUp 0.3s ease;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .joke-counter {
+      text-align: center;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.05em;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px;
+      }
+
+      .header h1 {
+        font-size: 2em;
+      }
+
+      .joke-text {
+        font-size: 1em;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      button {
+        min-width: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>😂 Joke Generator</h1>
+      <p>Get a good laugh with random jokes!</p>
+    </div>
+
+    <div class="category-select">
+      <label for="category">Category:</label>
+      <select id="category">
+        <option value="any">Any</option>
+        <option value="general">General</option>
+        <option value="programming">Programming</option>
+        <option value="knock-knock">Knock-Knock</option>
+      </select>
+    </div>
+
+    <div class="joke-counter" id="counter" style="display: none;">
+      Jokes Loaded: <span id="jokeCount">0</span>
+    </div>
+
+    <div id="errorContainer"></div>
+
+    <div class="joke-container" id="jokeContainer">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading a joke for you...</p>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn-primary" onclick="getJoke()">Get New Joke</button>
+      <button class="btn-copy" onclick="copyJoke()">📋 Copy</button>
+      <button class="btn-secondary" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </div>
+
+    <div class="stats">
+      <p>Using the <strong>Official Joke API</strong></p>
+      <p id="jokesRetrieved" style="margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <script src="joke-generator.js"></script>
+</body>
+</html>
